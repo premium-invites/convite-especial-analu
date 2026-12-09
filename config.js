@@ -27,7 +27,7 @@ window.CONFIG = {
     numero: "5521980299692", // DDI + DDD + número, APENAS DÍGITOS, ex.: 5588999999999
     mensagem: "Olá! Gostaria de confirmar minha presença no aniversário de 60 anos da Analu."
   },
-  mapa: "", // URL completa do Google Maps
+  mapa: "https://www.google.com/maps/place/Espa%C3%A7o+Zarifi+-+Festas,+15+anos+e+casamentos/@-22.8821947,-43.3630562,21z/data=!4m15!1m8!3m7!1s0x99628cabf9059d:0x7436b06547df5821!2sR.+das+Margaridas,+335+-+Vila+Valqueire,+Rio+de+Janeiro+-+RJ,+21330-530!3b1!8m2!3d-22.8822613!4d-43.3629486!16s%2Fg%2F11bw44gzdg!3m5!1s0x996393ec440b21:0xdff1756c907ace0d!8m2!3d-22.8820799!4d-43.3630702!16s%2Fg%2F11g0h3f0g7?entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D", // URL completa do Google Maps
   contatoStudio: {
     numero: "5588988692212", // WhatsApp do estúdio para o pop-up Info
     mensagem: "Olá! Vim pelo convite da Analu e gostaria de conhecer os convites da Premium Invites."
