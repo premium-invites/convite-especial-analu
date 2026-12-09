@@ -9,7 +9,7 @@
    3) Trocar os arquivos da pasta assets/ (mesmos nomes).
    4) Se os botões já estiverem desenhados na arte, use estilo "invisivel".
    5) Para ajustar POSIÇÕES e APARÊNCIA, abra o site com ?editor=1.
-   6) No editor, use "Somente área de clique" para botões já desenhados na arte.
+   6) No editor, use "Somente área de clique" para botões já desenhados na arte. 
    7) Copie os dois blocos (hotspots e aparenciaBotoes) gerados pelo editor.
    8) WhatsApp: troque assets/preview-whatsapp.jpg (JPEG 1200x630).
       Publicando por GitHub Pages (Deploy from a branch), as tags são geradas pelo Jekyll.
