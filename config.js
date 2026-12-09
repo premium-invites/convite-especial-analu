@@ -154,10 +154,8 @@ window.CONFIG = {
   // funcionalidades ativas. Com layout manual, vale o que está abaixo.
   // O editor ?editor=1 permite ARRASTAR e REDIMENSIONAR, depois COPIAR O CÓDIGO.
   // Nenhuma destas posições precisa ser alterada para os botões Glass automáticos.
+  // Mantenha principal.layout: "manual" para respeitar as posições editadas.
   hotspots: {
-    // Copie estes dois blocos e substitua os correspondentes no config.js.
-// IMPORTANTE: mantenha principal.layout: "manual" para respeitar as posições editadas.
-hotspots: {
   "confirm": {
     "left": 16.75,
     "top": 46.58,
