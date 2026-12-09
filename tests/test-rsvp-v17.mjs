@@ -1,0 +1,37 @@
+// Run: node tests/test-rsvp-v17.mjs (requires TypeScript available locally or globally).
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {execFileSync} from 'node:child_process';
+import {join} from 'node:path';
+import vm from 'node:vm';
+const require=createRequire(import.meta.url);
+let ts;try{ts=require('typescript')}catch{ts=require(join(execFileSync('npm',['root','-g'],{encoding:'utf8'}).trim(),'typescript'))}
+const source=readFileSync(new URL('../supabase/functions/rsvp/index.ts',import.meta.url),'utf8');
+const diagnostics=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext},reportDiagnostics:true}).diagnostics;
+assert.deepEqual(diagnostics.filter(d=>d.category===ts.DiagnosticCategory.Error),[]);
+const segment=source.slice(source.indexOf('const vinculos ='),source.indexOf('async function authorizeOwner'));
+const context={};vm.createContext(context);vm.runInContext(ts.transpileModule(segment,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+'\nthis.validar=validarAcompanhantes;this.iguais=mesmosAcompanhantes;this.individuais=pessoasIndividuais;',context);
+const clean=v=>JSON.parse(JSON.stringify(v));
+const strict={permitir_acompanhantes:true,max_acompanhantes:3,exigir_nome_acompanhantes:true,exigir_parentesco_acompanhantes:true};
+const legacy={...strict,max_acompanhantes:20,exigir_nome_acompanhantes:false,exigir_parentesco_acompanhantes:false};
+const a={nome:'Lola Silva',parentesco:'Esposa'}, b={nome:'Ana Silva',parentesco:'Filha'}, c={nome:'José Silva',parentesco:'Avô'};
+for(let n=0;n<=3;n++)assert.deepEqual(clean(context.validar(true,[a,b,c].slice(0,n),999,strict,null)),{pessoas:n+1,acompanhantes:[a,b,c].slice(0,n)});
+assert.equal(context.validar(true,[a,b,c,a],4,strict,null),null);
+assert.equal(context.validar(true,[{...a,nome:''}],2,strict,null),null);
+assert.equal(context.validar(true,[{...a,parentesco:''}],2,strict,null),null);
+assert.equal(context.validar(true,[{...a,parentesco:'Inválido'}],2,strict,null),null);
+assert.equal(context.validar(true,[null],2,strict,null),null);
+assert.equal(context.validar(true,[a],2,{...strict,permitir_acompanhantes:false},null),null);
+assert.equal(context.validar(true,undefined,4,strict,null),null);
+assert.deepEqual(clean(context.validar(false,[a,b,c],999,strict,null)),{pessoas:0,acompanhantes:[]});
+assert.deepEqual(clean(context.validar(true,undefined,21,legacy,null)),{pessoas:21,acompanhantes:null});
+assert.deepEqual(clean(context.validar(true,undefined,2,legacy,{pessoas:2,acompanhantes:[a]})),{pessoas:2,acompanhantes:[a]});
+assert.equal(context.validar(true,undefined,3,legacy,{pessoas:2,acompanhantes:[a]}),null);
+assert.equal(context.iguais([{parentesco:'Esposa',nome:'Lola Silva'}],[a]),true);
+assert.equal(context.iguais([a],[b]),false);
+assert.equal(context.iguais(null,[]),false);
+assert.deepEqual(clean(context.individuais({nome:'Pedro',presente:true,pessoas:2,acompanhantes:[a]})),[{nome:'Pedro',parentesco:'Titular',titular:'Pedro',presente:true},{nome:'Lola Silva',parentesco:'Esposa',titular:'Pedro',presente:true}]);
+assert.equal(context.individuais({nome:'Pedro',presente:true,pessoas:3,acompanhantes:null})[1].nome,'Nome não informado');
+assert.equal(context.individuais({nome:'Pedro',presente:false,pessoas:0,acompanhantes:[a]}).length,1);
+console.log('OK: TypeScript sintaxe, limite, cálculo servidor, campos obrigatórios, vínculos, recusa, edição, compatibilidade legada e linhas de relatório.');

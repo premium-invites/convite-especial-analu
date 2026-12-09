@@ -1,0 +1,25 @@
+{
+  "produto": "Premium Invites Studio",
+  "versao": "1.8.2",
+  "recursos": [
+    "editor de botoes",
+    "WhatsApp OG/Jekyll",
+    "iPhone audio",
+    "RSVP Supabase",
+    "0–20 acompanhantes configuráveis (padrão 3), com nome e vínculo individual",
+    "painel por link privado",
+    "Excel e CSV",
+    "notificacoes opcionais por email com Excel .xlsx formatado",
+    "album V6 (apenas testes anonimos)",
+    "album V6 WebP/JPG/JPEG com SQL idempotente",
+    "album V6: assinatura real, fallback WebP/JPEG/PNG e SQL completo repetivel",
+    "migração aditiva e compatibilidade com RSVP legado",
+    "álbum: bloqueio de eventoId inválido e pré-validação de correspondência config/SQL",
+    "RSVP Premium opt-in: faixa etária do titular e de cada acompanhante",
+    "Painel e XLSX/CSV com três categorias e não informada; função rsvp-v18 separada",
+    "RSVP Premium: sem limite comercial opcional por evento, modo fixo padrão 3, proteção de tamanho de requisição e SQL 08/09",
+    "Navegação na mesma aba, pausa em segundo plano, restauração de estado e retomada de áudio configuráveis"
+  ],
+  "instalacao": "documentacao/CONFIGURAR-NOVO-CONVITE.md",
+  "album_instrucoes": "documentacao/ALBUNS-IDENTIFICADOR-v1.7.1.md"
+}

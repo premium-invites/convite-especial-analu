@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {checkAlbum,isValidId} from '../ferramentas/verificar-album.mjs';
+const config=readFileSync(new URL('../album/config.js',import.meta.url),'utf8');
+const sql=readFileSync(new URL('../supabase/CRIAR-ALBUM-TESTE.sql',import.meta.url),'utf8');
+const html=readFileSync(new URL('../album/index.html',import.meta.url),'utf8');
+const inline=[...html.matchAll(/<script(?:\s+[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
+new Function(inline);
+const sample='sthefany-29-01-2027';
+const cfg=id=>config.replace('eventoId: "cliente-exemplo-2027"',`eventoId: "${id}"`);
+const query=id=>sql.replace("v_evento text := 'cliente-exemplo-2027'",`v_evento text := '${id}'`);
+const cases=[sample,'julia-eduarda','a'.repeat(35),'a'.repeat(36),'sthefany-29/01/2027','Sthefany-29-01-2027','sthefany_29','-sthefany','sthefany-','sthefany--29','sthéfany','sthefany 29','','cliente-exemplo-2027',null];
+const valid=new Set(cases.slice(0,3));
+const func=inline.slice(inline.indexOf('function validAlbumId('),inline.indexOf('if(!validAlbumId('));
+const ctx={};vm.createContext(ctx);vm.runInContext(func,ctx);
+for(const id of cases){assert.equal(isValidId(id),valid.has(id));assert.equal(ctx.validAlbumId(id),valid.has(id));}
+assert.equal(checkAlbum(cfg(sample),query(sample)),sample);
+assert.throws(()=>checkAlbum(cfg(sample),query('outro-evento')),/diferentes/);
+assert.throws(()=>checkAlbum(cfg('sthefany-29/01/2027'),query(sample)),/inválido/);
+assert.throws(()=>checkAlbum(config,sql),/exemplo/);
+assert.ok(inline.indexOf('if(!validAlbumId(')<inline.indexOf('supabase.createClient(C.'));
+const context={window:{ALBUM_CONFIG:{eventoId:'sthefany-29/01/2027',supabaseUrl:'https://example.invalid',supabaseKey:'public'},supabase:{createClient(){throw Error('não deveria conectar')}}},document:{body:{innerHTML:''}}};
+vm.runInNewContext(inline,context);assert.match(context.document.body.innerHTML,/ALBUM-ID/);
+assert.match(sql,/length\(v_evento\)>35/);assert.match(sql,/v_evento !~ '\^\[a-z0-9\]/);
+console.log('OK: 15 casos de ID, comparação config/SQL, placeholder e bloqueio antes da conexão.');

@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-04",
+  "version": "1.6.2",
+  "repositories": [
+    {
+      "repository": "premium-invites/convite-interativo-ana-paula",
+      "commit": "acca2c99933e78ecb36ad7879904a564d6804b33",
+      "url": "https://github.com/premium-invites/convite-interativo-ana-paula/commit/acca2c99933e78ecb36ad7879904a564d6804b33",
+      "pages": [
+        {
+          "name": "pages build and deployment",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/premium-invites/convite-interativo-ana-paula/actions/runs/47294416466"
+        }
+      ]
+    },
+    {
+      "repository": "premium-invites/convite-interativo-natalia_luiza",
+      "commit": "1a5fb4fe6c23c8e3ffecbd8970a116fe0dc6dbb2",
+      "url": "https://github.com/premium-invites/convite-interativo-natalia_luiza/commit/1a5fb4fe6c23c8e3ffecbd8970a116fe0dc6dbb2",
+      "pages": [
+        {
+          "name": "pages build and deployment",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/premium-invites/convite-interativo-natalia_luiza/actions/runs/47294422826"
+        }
+      ]
+    },
+    {
+      "repository": "premium-invites/convite-interativo-gabrielle",
+      "commit": "8cac143d7d5fc316d88d3994a8896aa806b24821",
+      "url": "https://github.com/premium-invites/convite-interativo-gabrielle/commit/8cac143d7d5fc316d88d3994a8896aa806b24821",
+      "pages": [
+        {
+          "name": "pages build and deployment",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/premium-invites/convite-interativo-gabrielle/actions/runs/47294427596"
+        }
+      ]
+    },
+    {
+      "repository": "premium-invites/convite-interativo-julia-eduarda",
+      "commit": "974106ffe9c5af795362dc15279fd1bbe760c5f9",
+      "url": "https://github.com/premium-invites/convite-interativo-julia-eduarda/commit/974106ffe9c5af795362dc15279fd1bbe760c5f9",
+      "pages": [
+        {
+          "name": "pages build and deployment",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/premium-invites/convite-interativo-julia-eduarda/actions/runs/47294432669"
+        }
+      ]
+    },
+    {
+      "repository": "premium-invites/convite-interativo-debora-clara",
+      "commit": "24f11d436999406d0a47edf5f34b4d6e4ab607a2",
+      "url": "https://github.com/premium-invites/convite-interativo-debora-clara/commit/24f11d436999406d0a47edf5f34b4d6e4ab607a2",
+      "pages": [
+        {
+          "name": "pages build and deployment",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/premium-invites/convite-interativo-debora-clara/actions/runs/47294437873"
+        }
+      ]
+    },
+    {
+      "repository": "premium-invites/convite-interativo-mariana",
+      "commit": "e87f44a96b7e48690f59dcbc84d1d5058d4fd2d3",
+      "url": "https://github.com/premium-invites/convite-interativo-mariana/commit/e87f44a96b7e48690f59dcbc84d1d5058d4fd2d3",
+      "pages": [
+        {
+          "name": "pages build and deployment",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/premium-invites/convite-interativo-mariana/actions/runs/47294444269"
+        }
+      ]
+    },
+    {
+      "repository": "premium-invites/convite-interativo-alice",
+      "commit": "d1a8faa5af6d3a2c17ee3dcbeb0392aa2f715a0d",
+      "url": "https://github.com/premium-invites/convite-interativo-alice/commit/d1a8faa5af6d3a2c17ee3dcbeb0392aa2f715a0d",
+      "pages": [
+        {
+          "name": "pages build and deployment",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/premium-invites/convite-interativo-alice/actions/runs/47294450979"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# RSVP básico (sem faixa etária)
+Para um NOVO convite básico, substitua os arquivos rsvp.js e painel-confirmacoes.html da raiz por estes arquivos legados. Use `funcao: "rsvp"`, `coletarFaixaEtaria: false` no config.js e o SQL 02 desta pasta (configure apenas o evento novo, cujo padrão de coleta no banco é false). Não execute esse SQL sobre um evento premium existente. Não altere convites já vendidos. Atualize o cache dos scripts após a publicação.
