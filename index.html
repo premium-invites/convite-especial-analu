@@ -213,8 +213,20 @@
     }
     function restoreNavigation(){
       if(edit||!nav.preservarEstadoDoConvite||nav.repetirAnimacaoAoVoltar)return false;
+      // Atualização ou nova entrada: começa pela carta. Apenas Voltar/Avançar
+      // no histórico recupera o estado, sem repetir a abertura.
+      const entry=performance.getEntriesByType?.('navigation')?.[0];
+      const backForward=entry?entry.type==='back_forward':performance.navigation?.type===2;
+      if(!backForward){
+        try{
+          const state={...history.state};delete state.premiumInvite;
+          history.replaceState(state,'');
+        }catch{}
+        try{sessionStorage.removeItem(navKey);}catch{}
+        return false;
+      }
       let saved=history.state?.premiumInvite;
-      if(!saved&&performance.getEntriesByType?.('navigation')[0]?.type==='back_forward'){
+      if(!saved){
         try{saved=JSON.parse(sessionStorage.getItem(navKey)||'null');}catch{}
       }
       if(!saved||saved.path!==location.pathname||!saved.opened)return false;
